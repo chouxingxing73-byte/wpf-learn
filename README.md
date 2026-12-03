@@ -17,7 +17,7 @@
 |---|---|---|---|
 | [第 1 天：XAML 基础语法](./Lessons/01-XamlBasics/) | XAML 入门 | Window、命名空间、控件、属性、布局容器、Code-behind | 已完成 |
 | [第 2 天：WPF 布局系统](./Lessons/02-LayoutSystem/) | 布局 | Grid、StackPanel、DockPanel、WrapPanel、UniformGrid、尺寸与对齐 | 已完成 |
-| 03-常用控件与事件 | 控件 | Button、TextBox、ComboBox、DataGrid、事件 | 计划中 |
+| [第 3 天：常用控件与事件处理](./Lessons/03-CommonControlsAndEvents/) | 控件与事件 | Button、TextBox、ComboBox、CheckBox、RadioButton、DatePicker、DataGrid、路由事件 | 已完成 |
 | 04-数据绑定 Binding | 数据绑定 | DataContext、Binding、绑定模式、属性通知 | 计划中 |
 | 05-MVVM 与命令 | 架构 | Model、View、ViewModel、ICommand、RelayCommand | 计划中 |
 | 06-样式、资源与模板 | UI 定制 | Style、ResourceDictionary、DataTemplate、ControlTemplate | 计划中 |
@@ -38,10 +38,18 @@ Lessons/
 │   ├── App.xaml.cs
 │   ├── MainWindow.xaml
 │   └── MainWindow.xaml.cs
-└── 02-LayoutSystem/
+├── 02-LayoutSystem/
+│   ├── README.md
+│   ├── InterviewQuestions.md
+│   ├── LayoutSystem.csproj
+│   ├── App.xaml
+│   ├── App.xaml.cs
+│   ├── MainWindow.xaml
+│   └── MainWindow.xaml.cs
+└── 03-CommonControlsAndEvents/
     ├── README.md
     ├── InterviewQuestions.md
-    ├── LayoutSystem.csproj
+    ├── CommonControlsAndEvents.csproj
     ├── App.xaml
     ├── App.xaml.cs
     ├── MainWindow.xaml
