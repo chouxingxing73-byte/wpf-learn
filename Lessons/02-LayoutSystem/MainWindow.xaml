@@ -1,0 +1,291 @@
+<Window x:Class="WpfLesson02.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WPF 第 2 课：布局系统"
+        Width="1100"
+        Height="760"
+        MinWidth="900"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+        </Style>
+
+        <Style x:Key="MetricTitleStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+        </Style>
+
+        <Style x:Key="MetricValueStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- DockPanel：顶部标题栏、底部状态栏，中间区域自动填满 -->
+    <DockPanel LastChildFill="True" Background="#F1F5F9">
+
+        <Border DockPanel.Dock="Top"
+                Background="#0F172A"
+                Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="设备监控中心"
+                               FontSize="23"
+                               FontWeight="SemiBold"
+                               Foreground="White"/>
+                    <TextBlock Text="第 2 课示例：使用不同布局容器组织桌面界面"
+                               Margin="0,5,0,0"
+                               FontSize="13"
+                               Foreground="#CBD5E1"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="刷新示例"
+                        VerticalAlignment="Center"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="RefreshButton_Click"/>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom"
+                Background="White"
+                BorderBrush="#E2E8F0"
+                BorderThickness="0,1,0,0"
+                Padding="18,11">
+            <TextBlock x:Name="StatusTextBlock"
+                       Text="状态：布局示例已加载。点击右上角按钮观察状态栏变化。"
+                       FontSize="12"
+                       Foreground="#475569"/>
+        </Border>
+
+        <Grid Margin="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="210"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧导航：StackPanel 让按钮从上到下排列 -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="16">
+                <StackPanel>
+                    <TextBlock Text="功能导航"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#0F172A"
+                               Margin="0,0,0,12"/>
+                    <Button Content="设备总览"/>
+                    <Button Content="设备列表"/>
+                    <Button Content="告警记录"/>
+                    <Button Content="运行日志"/>
+
+                    <Border Height="1"
+                            Background="#E2E8F0"
+                            Margin="0,16,0,14"/>
+
+                    <TextBlock Text="本课观察重点"
+                               FontWeight="SemiBold"
+                               Foreground="#334155"/>
+                    <TextBlock Text="改变窗口大小，观察左侧导航保持宽度，右侧内容区域跟随窗口伸缩。"
+                               Margin="0,8,0,0"
+                               Foreground="#64748B"
+                               FontSize="12"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 右侧内容：Grid 负责分区，UniformGrid 负责等分指标卡片 -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <UniformGrid Grid.Row="0" Columns="3">
+                    <Border Background="White"
+                            BorderBrush="#E2E8F0"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16"
+                            Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="设备总数" Style="{StaticResource MetricTitleStyle}"/>
+                            <TextBlock Text="128" Style="{StaticResource MetricValueStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White"
+                            BorderBrush="#E2E8F0"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16"
+                            Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="在线设备" Style="{StaticResource MetricTitleStyle}"/>
+                            <TextBlock Text="116" Style="{StaticResource MetricValueStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White"
+                            BorderBrush="#E2E8F0"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="异常设备" Style="{StaticResource MetricTitleStyle}"/>
+                            <TextBlock Text="12" Style="{StaticResource MetricValueStyle}"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 左侧设备列表：用 Grid 行列对齐数据 -->
+                    <Border Grid.Column="0"
+                            Background="White"
+                            BorderBrush="#E2E8F0"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="18">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="14"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Text="设备列表"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       Foreground="#0F172A"/>
+
+                            <Grid Grid.Row="2" Background="#F1F5F9" Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="1.5*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="设备名称" Padding="8" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="1" Text="设备编号" Padding="8" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="2" Text="位置" Padding="8" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="3" Text="状态" Padding="8" FontWeight="SemiBold"/>
+                            </Grid>
+
+                            <Grid Grid.Row="3" Margin="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="1.5*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="充电桩 A01" Padding="8"/>
+                                <TextBlock Grid.Column="1" Text="EVSE-0001" Padding="8"/>
+                                <TextBlock Grid.Column="2" Text="宁波" Padding="8"/>
+                                <TextBlock Grid.Column="3" Text="在线" Padding="8" Foreground="#16A34A"/>
+                            </Grid>
+
+                            <Grid Grid.Row="4" Margin="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="1.5*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="充电桩 A02" Padding="8"/>
+                                <TextBlock Grid.Column="1" Text="EVSE-0002" Padding="8"/>
+                                <TextBlock Grid.Column="2" Text="杭州" Padding="8"/>
+                                <TextBlock Grid.Column="3" Text="异常" Padding="8" Foreground="#DC2626"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- 右侧说明：StackPanel 纵向排列，WrapPanel 自动换行 -->
+                    <Border Grid.Column="2"
+                            Background="White"
+                            BorderBrush="#E2E8F0"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="布局知识点"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       Foreground="#0F172A"/>
+
+                            <TextBlock Text="这个窗口组合使用了多种 Panel。观察每个区域由哪个容器负责排列。"
+                                       Margin="0,10,0,14"
+                                       Foreground="#64748B"
+                                       TextWrapping="Wrap"/>
+
+                            <TextBlock Text="尺寸规则"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"/>
+                            <TextBlock Text="Auto：根据内容决定尺寸"
+                                       Margin="0,8,0,0"
+                                       Foreground="#475569"/>
+                            <TextBlock Text="*：占用剩余空间"
+                                       Margin="0,5,0,0"
+                                       Foreground="#475569"/>
+                            <TextBlock Text="2*：按比例占用剩余空间"
+                                       Margin="0,5,0,0"
+                                       Foreground="#475569"/>
+
+                            <Border Height="1"
+                                    Background="#E2E8F0"
+                                    Margin="0,16,0,14"/>
+
+                            <TextBlock Text="常用布局容器"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"/>
+                            <WrapPanel Margin="0,8,0,0">
+                                <Border Background="#DBEAFE" CornerRadius="5" Padding="8,5" Margin="0,0,6,6">
+                                    <TextBlock Text="Grid" Foreground="#1D4ED8"/>
+                                </Border>
+                                <Border Background="#DCFCE7" CornerRadius="5" Padding="8,5" Margin="0,0,6,6">
+                                    <TextBlock Text="StackPanel" Foreground="#166534"/>
+                                </Border>
+                                <Border Background="#FEF3C7" CornerRadius="5" Padding="8,5" Margin="0,0,6,6">
+                                    <TextBlock Text="DockPanel" Foreground="#92400E"/>
+                                </Border>
+                                <Border Background="#FCE7F3" CornerRadius="5" Padding="8,5" Margin="0,0,6,6">
+                                    <TextBlock Text="WrapPanel" Foreground="#9D174D"/>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>
